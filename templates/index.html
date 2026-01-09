@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Language Speech Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Indian Language Speech Translator</h1>
+            <p>Speech → Translation → Speech</p>
+        </header>
+
+        <div class="translator-container">
+            <div class="language-selection">
+                <div class="language-input">
+                    <label for="source-lang">From:</label>
+                    <select id="source-lang">
+                        <option value="auto">Auto Detect</option>
+                        {% for code, name in languages.items() %}
+                        <option value="{{ code }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="swap-languages">
+                    <button id="swap-btn">⇄</button>
+                </div>
+                
+                <div class="language-input">
+                    <label for="target-lang">To:</label>
+                    <select id="target-lang">
+                        {% for code, name in languages.items() %}
+                        <option value="{{ code }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <button id="record-btn" class="record-btn">🎤 Speak</button>
+                <span>OR</span>
+                <textarea id="input-text" placeholder="Type text here..."></textarea>
+                <button id="translate-btn" class="translate-btn">Translate</button>
+            </div>
+
+            <div class="output-section">
+                <div class="output-text" id="output-text">
+                    <p>Translation will appear here...</p>
+                </div>
+                <div class="output-actions">
+                    <button id="play-audio" class="play-btn" disabled>🔊 Play Translation</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
